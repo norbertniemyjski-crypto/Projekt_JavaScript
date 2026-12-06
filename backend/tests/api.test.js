@@ -89,8 +89,11 @@ before(async () => {
   });
 });
 
-after(() => {
+after(async () => {
   server.kill();
+  // czekamy, aż serwer naprawdę się zamknie - na Windowsie nie da się
+  // usunąć pliku bazy, który jest jeszcze otwarty przez serwer
+  await new Promise((resolve) => server.once('exit', resolve));
   fs.rmSync(DB_PATH, { force: true });
 });
 
