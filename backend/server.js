@@ -20,8 +20,9 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json({ limit: '20kb' }));
 
-// Frontend (pliki z folderu ../frontend): http://localhost:3000
-app.use(express.static(path.join(__dirname, '..', 'frontend')));
+// Zbudowany frontend Vue (npm run build w folderze frontend): http://localhost:3000
+const frontendPath = path.join(__dirname, '..', 'frontend', 'dist');
+app.use(express.static(frontendPath));
 
 // Dokumentacja API (Swagger UI): http://localhost:3000/api-docs
 app.get('/api-docs.json', (req, res) => res.json(swaggerDocument));
@@ -33,6 +34,14 @@ const eventsRouter = require('./routes/events');
 
 app.use('/api/auth', authRouter);
 app.use('/api/events', eventsRouter);
+
+// Odświeżenie podstrony aplikacji Vue (np. /events/5) - zwracamy index.html,
+// a dalej trasą zajmuje się Vue Router
+app.get(/^\/(?!api).*/, (req, res, next) => {
+  res.sendFile(path.join(frontendPath, 'index.html'), (err) => {
+    if (err) next();
+  });
+});
 
 // Obsługa 404
 app.use((req, res) => {
