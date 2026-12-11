@@ -1,8 +1,14 @@
-const express = require('express');
-const cors = require('cors');
-const path = require('path');
-const swaggerUi = require('swagger-ui-express');
-require('dotenv').config();
+import 'dotenv/config'; // wczytanie zmiennych z pliku .env - musi być pierwsze
+import express from 'express';
+import cors from 'cors';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import swaggerUi from 'swagger-ui-express';
+
+import './db.js'; // połączenie z bazą i utworzenie tabel
+import swaggerDocument from './swagger.js';
+import authRouter from './routes/auth.js';
+import eventsRouter from './routes/events.js';
 
 // Bez sekretu nie da się bezpiecznie podpisywać tokenów
 if (!process.env.JWT_SECRET) {
@@ -10,8 +16,8 @@ if (!process.env.JWT_SECRET) {
   process.exit(1);
 }
 
-require('./db'); // połączenie z bazą i utworzenie tabel
-const swaggerDocument = require('./swagger');
+// W ES Modules nie ma __dirname, więc wyliczamy go z adresu tego pliku
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -29,9 +35,6 @@ app.get('/api-docs.json', (req, res) => res.json(swaggerDocument));
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // Trasy (Routes)
-const authRouter = require('./routes/auth');
-const eventsRouter = require('./routes/events');
-
 app.use('/api/auth', authRouter);
 app.use('/api/events', eventsRouter);
 
