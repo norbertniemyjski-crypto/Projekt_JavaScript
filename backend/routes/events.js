@@ -1,10 +1,10 @@
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const { dbGet, dbAll, dbRun } = require('../db');
-const authMiddleware = require('../middleware/auth');
-const {
+import { dbGet, dbAll, dbRun } from '../db.js';
+import authMiddleware from '../middleware/auth.js';
+import {
   SPORTS, LEVELS, EVENT_SELECT, getStatus, formatEvent, parseId, validateEventData, eventValues
-} = require('../utils/eventUtils');
+} from '../utils/eventUtils.js';
 
 // Pobranie wydarzenia po id (albo undefined, gdy nie istnieje)
 function findEvent(id) {
@@ -309,4 +309,4 @@ router.delete('/:id/leave', authMiddleware, async (req, res, next) => {
   }
 });
 
-module.exports = router;
+export default router;
