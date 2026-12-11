@@ -1,5 +1,5 @@
 // Dokumentacja API w formacie OpenAPI 3 (wyświetlana przez Swagger UI pod /api-docs)
-const { SPORTS, LEVELS, AREA, MIN_PLAYERS, MAX_PLAYERS } = require('./utils/eventUtils');
+import { SPORTS, LEVELS, AREA, MIN_PLAYERS, MAX_PLAYERS } from './utils/eventUtils.js';
 
 // Gotowe odpowiedzi błędów używane w wielu endpointach
 const errorResponse = (description, example) => ({
@@ -24,7 +24,7 @@ const eventIdParam = {
   schema: { type: 'integer', minimum: 1 }
 };
 
-module.exports = {
+export default {
   openapi: '3.0.3',
   info: {
     title: 'ZagrajmyBIA API',

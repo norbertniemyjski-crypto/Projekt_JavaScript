@@ -4,12 +4,16 @@
 // Testy same uruchamiają serwer na osobnym porcie i z osobną, tymczasową bazą,
 // więc nie ruszają Twojej bazy database.sqlite.
 
-const { describe, it, before, after } = require('node:test');
-const assert = require('node:assert');
-const { spawn } = require('node:child_process');
-const path = require('node:path');
-const os = require('node:os');
-const fs = require('node:fs');
+import { describe, it, before, after } from 'node:test';
+import assert from 'node:assert';
+import { spawn } from 'node:child_process';
+import path from 'node:path';
+import os from 'node:os';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import sqlite3 from 'sqlite3';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const PORT = 3999;
 const BASE = `http://localhost:${PORT}`;
@@ -278,7 +282,6 @@ describe('Zapisy na mecz', () => {
 
   it('po zakończeniu meczu nie można dołączyć ani edytować (400)', async () => {
     // przesuwamy datę meczu w przeszłość bezpośrednio w bazie
-    const sqlite3 = require('sqlite3');
     const db = new sqlite3.Database(DB_PATH);
     await new Promise((resolve, reject) =>
       db.run('UPDATE events SET date_time = ? WHERE id = ?', [hoursFromNow(-1), eventId], (err) => (err ? reject(err) : resolve())));

@@ -1,5 +1,9 @@
-const sqlite3 = require('sqlite3').verbose();
-const path = require('path');
+import sqlite3 from 'sqlite3';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// W ES Modules nie ma __dirname, więc wyliczamy go z adresu tego pliku
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Ścieżka do pliku bazy danych
 const dbPath = process.env.DB_PATH || path.resolve(__dirname, 'database.sqlite');
@@ -91,4 +95,4 @@ function dbRun(sql, params = []) {
   });
 }
 
-module.exports = { db, dbGet, dbAll, dbRun, ready };
+export { db, dbGet, dbAll, dbRun, ready };

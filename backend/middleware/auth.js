@@ -1,8 +1,8 @@
-const jwt = require('jsonwebtoken');
-const { dbGet } = require('../db');
+import jwt from 'jsonwebtoken';
+import { dbGet } from '../db.js';
 
 // Middleware sprawdzające token JWT z nagłówka "Authorization: Bearer <token>"
-module.exports = async function (req, res, next) {
+export default async function auth(req, res, next) {
   const header = req.header('Authorization');
 
   if (!header || !header.startsWith('Bearer ')) {

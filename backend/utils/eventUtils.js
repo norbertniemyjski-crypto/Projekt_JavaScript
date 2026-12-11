@@ -106,7 +106,7 @@ function eventValues(body) {
   ];
 }
 
-module.exports = {
+export {
   SPORTS, LEVELS, AREA, MIN_PLAYERS, MAX_PLAYERS, EVENT_SELECT,
   getStatus, formatEvent, parseId, validateEventData, eventValues
 };

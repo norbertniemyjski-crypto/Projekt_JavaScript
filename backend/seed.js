@@ -1,8 +1,8 @@
 // Dane przykładowe do prezentacji: npm run seed
 // Dodaje 3 użytkowników i kilka wydarzeń (tylko gdy baza jest pusta).
-require('dotenv').config();
-const bcrypt = require('bcryptjs');
-const { db, dbGet, dbRun, ready } = require('./db');
+import 'dotenv/config';
+import bcrypt from 'bcryptjs';
+import { db, dbGet, dbRun, ready } from './db.js';
 
 // Data za X dni o podanej godzinie (żeby wydarzenia zawsze były w przyszłości)
 function inDays(days, hour) {

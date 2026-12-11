@@ -1,10 +1,10 @@
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const { dbGet, dbAll, dbRun } = require('../db');
-const authMiddleware = require('../middleware/auth');
-const { EVENT_SELECT, formatEvent } = require('../utils/eventUtils');
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import { dbGet, dbAll, dbRun } from '../db.js';
+import authMiddleware from '../middleware/auth.js';
+import { EVENT_SELECT, formatEvent } from '../utils/eventUtils.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -117,4 +117,4 @@ router.get('/me', authMiddleware, async (req, res, next) => {
   }
 });
 
-module.exports = router;
+export default router;
