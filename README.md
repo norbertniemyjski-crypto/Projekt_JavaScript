@@ -7,6 +7,7 @@ pomaga skompletować skład i znaleźć partnerów do gry.
 ## Technologie
 
 - **Backend:** Node.js, Express, SQLite (`sqlite3`), JWT (`jsonwebtoken`), `bcryptjs`, Swagger
+  (kod w ES Modules: `import` / `export`, w `package.json` ustawione `"type": "module"`)
 - **Frontend:** Vue 3 (Composition API, `<script setup>`), Vue Router, Vite, Leaflet (mapa)
 
 ## Uruchomienie
